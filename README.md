@@ -4,24 +4,6 @@ Production-ready, full-stack AI personal finance SaaS platform that combines mul
 
 ---
 
-## 📸 Application Screenshots
-
-*(Upload screenshots to `docs/screenshots/` in your repository and uncomment or keep the links below)*
-
-1. **Dashboard Overview — Multi-Account Summary & Spending Analytics**
-   ![Dashboard Overview](docs/screenshots/dashboard.png)
-
-2. **AI Receipt Scanner — Gemini Vision Auto-Fill**
-   ![AI Receipt Scanner](docs/screenshots/receipt-scanner.png)
-
-3. **Transactions Ledger — Filtering, Search & Bulk Management**
-   ![Transactions Ledger](docs/screenshots/transactions.png)
-
-4. **Budget Tracker & Automated Monthly AI Insights**
-   ![Budget & Insights](docs/screenshots/budget-insights.png)
-
----
-
 ## 🚀 Live Demo
 
 * **Live Application (AWS ECS + Nginx + HTTPS):**
