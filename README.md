@@ -90,7 +90,9 @@ flowchart TD
         GHA -->|Build & Push Image| DH[Docker Hub]
         GHA -->|Register Task Def & Force Deploy| ECS
     end
+```
 
+---
 
 ## 🔄 End-to-End Workflows
 
