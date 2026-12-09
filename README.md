@@ -94,6 +94,16 @@ flowchart TD
 
 ---
 
+## ⚖️ Key Architectural Trade-offs
+
+| Decision | Chosen Approach | Alternative Considered | Why This Trade-Off Was Made |
+| :--- | :--- | :--- | :--- |
+| **Container Orchestration** | AWS ECS (EC2 Launch Type) | AWS ECS Fargate / EKS | Eliminates Fargate/EKS control-plane hourly fees to stay within Free Tier limits while still demonstrating Task Definitions, IAM roles, and zero-downtime service rollouts. |
+| **Background Scheduling** | Inngest (Event-Driven) | `node-cron` inside Next.js | In-memory cron timers break during container restarts and scale poorly; Inngest gives step isolation, retries, and webhook observability out of the box. |
+| **Build Execution** | GitHub Actions Runner | Building on EC2 host | Prevents out-of-memory (OOM) freezes on a low-RAM EC2 instance and keeps the production server strictly focused on serving runtime traffic. |
+| **Database Layer** | PostgreSQL + Prisma | MongoDB | Financial ledgers require strict relational integrity, decimal precision, and multi-table ACID `$transaction` rollbacks. |
+
+
 ## 🔄 End-to-End Workflows
 
 ### 1. Request, Authentication & Reverse-Proxy Flow
