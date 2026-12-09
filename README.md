@@ -3,6 +3,19 @@
 Production-ready, full-stack AI personal finance SaaS platform that combines multi-account ledger tracking, Gemini-powered receipt OCR, event-driven budget alerts, and automated monthly financial insights — containerized with Docker and deployed on AWS ECS behind Nginx with a zero-touch GitHub Actions CI/CD pipeline.
 
 ---
+## 📂 Project Structure
+
+```text
+welth-ai-finance/
+├── .github/workflows/       # GitHub Actions CI/CD pipeline (build, push, ECS deploy)
+├── actions/                 # Next.js Server Actions (accounts, budgets, transactions, receipt OCR)
+├── app/                     # App Router pages, Clerk auth routes, and /api/inngest webhook
+├── components/              # Reusable UI components (ShadCN, Recharts analytics, drawers)
+├── lib/                     # Prisma client singleton, Arcjet rate-limiter, Inngest client & jobs
+├── prisma/                  # PostgreSQL schema & migrations
+├── Dockerfile               # Multi-stage production container build
+└── package.json
+```
 
 ## 🚀 Live Demo
 
@@ -14,7 +27,8 @@ Production-ready, full-stack AI personal finance SaaS platform that combines mul
 > **Deployment Note:** The application runs in a multi-stage Docker container orchestrated by **Amazon ECS (EC2 launch type)**, fronted by an **Nginx** reverse proxy with **Let's Encrypt SSL/TLS** via Certbot and **DuckDNS** dynamic DNS. Runtime secrets are injected securely via ECS Task Definitions, and every push to `main` triggers an automated ~4-minute zero-touch rollout via GitHub Actions.
 
 ---
-
+> **Quick Recruiter Access:** You can sign in instantly with Google OAuth, or use the pre-populated demo account (`demo.welth@example.com` / `Demo@1234`) to inspect existing multi-account analytics, budgets, and receipt entries without setting up data from scratch.
+---
 ## 📌 Overview
 
 **Welth** is a full-stack financial management platform built to streamline expense logging and proactive budgeting. Users can manage multiple bank and wallet accounts, track income and expenses with atomic ledger integrity, scan physical or digital receipts using **Google Gemini AI**, and receive automated threshold alerts and monthly financial coaching reports via background workflows.
@@ -135,6 +149,7 @@ flowchart TD
 4. ECS pulls the updated container and replaces the running task in **~4 minutes** with zero manual SSH intervention.
 
 ---
+
 
 ## 🗄️ Database Schema (PostgreSQL + Prisma)
 
